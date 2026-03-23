@@ -1,18 +1,16 @@
 import React, { use } from 'react';
-import ShowSearchCard from './ShowSearchCard';
 import { Link } from 'react-router';
 
-const SearchCard = ({ Products,closeModal }) => {
+const SearchCard = ({ Products, closeModal }) => {
 
     const ProductInfo = use(Products).products
 
     return (
         <div>
-
             {ProductInfo.map(product =>
-                <Link onClick={()=>closeModal()} to={`product-details/${product.id}`}
+                <Link onClick={() => closeModal()} to={`product-details/${product.id}`}
                     key={product.id}
-                    className="flex bg-base-100 shadow-sm rounded-xl my-2  overflow-hidden hover:shadow-md transition-all duration-300 items-center h-32 md:h-36 group"
+                    className="flex bg-base-100 shadow-sm rounded-xl my-2  overflow-hidden hover:shadow-md transition-all duration-300  h-32 md:h-36 group"
                 >
                     {/* Image side - fixed width feel */}
                     <div className="w-32 md:w-40 flex-shrink-0 h-full bg-base-200 relative overflow-hidden">
@@ -22,12 +20,10 @@ const SearchCard = ({ Products,closeModal }) => {
                             alt={product.title}
                             loading="lazy"
                         />
-
-
                     </div>
 
                     {/* Info side */}
-                    <div className="flex-1 px-4 py-3 flex flex-col justify-between h-full">
+                    <div className="flex-1 lg:px-10 px-4 py-3 flex flex-col justify-evenly h-full">
                         <div>
                             <h2 className="text-lg font-semibold line-clamp-2 group-hover:text-primary transition-colors">
                                 {product.title}
@@ -41,15 +37,12 @@ const SearchCard = ({ Products,closeModal }) => {
                         </div>
 
 
-
-
-
-                        {/* Rating + Stock in one line */}
-                        <div className="flex items-center justify-between mt-2 text-sm">
+                        {/* Rating + price in one line */}
+                        <div className="flex  justify-between  text-sm">
 
                             {/* Price area */}
-                            <div className="flex items-baseline gap-2 mt-1">
-                                <span className=" font-bold text-primary">Price: {product.price }৳</span>
+                            <div className="flex items-baseline gap-2 ">
+                                <span className=" font-bold text-primary">Price: {product.price}৳</span>
 
                             </div>
 
@@ -67,12 +60,6 @@ const SearchCard = ({ Products,closeModal }) => {
                                 ))}
                             </div>
                         </div>
-
-                        <button className="btn btn-primary mx-auto w-1/2 btn-xs ">
-                            Add to Cart
-                        </button>
-
-
                     </div>
                 </Link>
 

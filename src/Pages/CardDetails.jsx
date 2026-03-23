@@ -153,7 +153,7 @@ export default function ProductDetails() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button className="btn btn-primary btn-lg flex-1 text-lg">
+              <button  className="btn btn-primary btn-lg flex-1 text-lg">
                 Add to Cart
               </button>
               <button className="btn btn-outline btn-lg flex-1 text-lg">

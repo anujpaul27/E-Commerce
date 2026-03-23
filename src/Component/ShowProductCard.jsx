@@ -1,23 +1,32 @@
-import React, { use, useState } from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
 
-const ShowProductCard = ({ product}) => {
+const ShowProductCard = ({ product }) => {
     const productsAc = use(product)
     const products = productsAc.products
-    const [cartCount , setCartCount] = useState(0)
 
-    const addToCart = (e,id) => {
+    const addToCart = (e, items) => {
         e.preventDefault()
-        e.stopPropagation();        
-        console.log(id)
-        setCartCount(cartCount+1)
+        e.stopPropagation();
+
+        // 1. Retrieve existing products from localStorage, or start with an empty array if none exist
+        const cartData = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // 2. Push the new product object into the array
+        cartData.push(items)
+
+        // 3. Convert the update array back into a json string
+        const updatedItem = JSON.stringify(cartData)
+
+        // 4. Repaid items save to the localStorage
+        localStorage.setItem('cart',updatedItem)
     }
 
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
             {products.map((product) => (
-                <Link  to={`product-details/${product.id}`}>
+                <Link to={`product-details/${product.id}`}>
                     <div
                         key={product.id}
                         className="card bg-base-700 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group border-1 border-blue-400"
@@ -44,7 +53,7 @@ const ShowProductCard = ({ product}) => {
                             </div>
                             <div className="card-actions justify-end mt-4">
 
-                                <button onClick={(e) => addToCart(e,product.id)} className="btn btn-primary btn-sm md:btn-md gap-2">
+                                <button onClick={(e) => addToCart(e, product)} className="btn btn-primary btn-sm md:btn-md gap-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
