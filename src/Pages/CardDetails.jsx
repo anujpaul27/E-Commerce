@@ -1,6 +1,6 @@
 // src/pages/ProductDetails.jsx
 import { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router'; // assuming you're using react-router
+import { useNavigate, useParams } from 'react-router';
 import { Context } from '../ContextAPI/Context';
 
 export default function ProductDetails() {
@@ -9,13 +9,9 @@ export default function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [mainImage, setMainImage] = useState('');
-  const {addToCart} = useContext(Context)
+  const { addToCart } = useContext(Context)
+  const Navigation = useNavigate()
 
-
-  const checkForAdd = (e,product) => {
-    console.log(e, product);
-  } 
-  
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -28,7 +24,7 @@ export default function ProductDetails() {
         setLoading(false);
       } catch (err) {
         setError(err.message);
-        setLoading(false);  
+        setLoading(false);
       }
     };
 
@@ -49,7 +45,7 @@ export default function ProductDetails() {
         {error || 'Product not found'}
       </div>
     );
-  } 
+  }
 
   const discountedPrice = (product.price * (1 - product.discountPercentage / 100)).toFixed(2);
 
@@ -73,9 +69,8 @@ export default function ProductDetails() {
                 {product.images.map((img, idx) => (
                   <div
                     key={idx}
-                    className={`carousel-item cursor-pointer rounded-xl overflow-hidden border-4 transition-all ${
-                      mainImage === img ? 'border-primary' : 'border-transparent'
-                    }`}
+                    className={`carousel-item cursor-pointer rounded-xl overflow-hidden border-4 transition-all ${mainImage === img ? 'border-primary' : 'border-transparent'
+                      }`}
                     onClick={() => setMainImage(img)}
                   >
                     <img
@@ -161,10 +156,13 @@ export default function ProductDetails() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button onClick={(e)=> addToCart(e,product)}  className="btn btn-primary btn-lg flex-1 text-lg">
+              <button onClick={(e) => addToCart(e, product)} className="btn btn-primary btn-lg flex-1 text-lg">
                 Add to Cart
               </button>
-              <button className="btn btn-outline btn-lg flex-1 text-lg">
+              <button onClick={(e) => {
+                addToCart(e, product)
+                Navigation('/add-to-cart')
+              }} className="btn btn-outline btn-lg flex-1 text-lg">
                 Buy Now
               </button>
             </div>

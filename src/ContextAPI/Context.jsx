@@ -9,8 +9,6 @@ const ContextProvider = ({ children }) => {
     const addToCart = (e, items) => {
         e.preventDefault()
         e.stopPropagation();
-        console.log(items);
-        console.log(e,items);
         // 1. Retrieve existing products from localStorage, or start with an empty array if none exist
         const cartData = JSON.parse(localStorage.getItem('cart')) || [];
 
