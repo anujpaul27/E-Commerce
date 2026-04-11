@@ -1,6 +1,7 @@
 // src/pages/ProductDetails.jsx
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router'; // assuming you're using react-router
+import { Context } from '../ContextAPI/Context';
 
 export default function ProductDetails() {
   const { id } = useParams(); // e.g. /product/1
@@ -8,6 +9,13 @@ export default function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [mainImage, setMainImage] = useState('');
+  const {addToCart} = useContext(Context)
+
+
+  const checkForAdd = (e,product) => {
+    console.log(e, product);
+  } 
+  
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -153,7 +161,7 @@ export default function ProductDetails() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button  className="btn btn-primary btn-lg flex-1 text-lg">
+              <button onClick={(e)=> addToCart(e,product)}  className="btn btn-primary btn-lg flex-1 text-lg">
                 Add to Cart
               </button>
               <button className="btn btn-outline btn-lg flex-1 text-lg">

@@ -1,32 +1,17 @@
-import React, { use } from 'react';
+import React, { use, useContext } from 'react';
 import { Link } from 'react-router';
+import { Context } from '../ContextAPI/Context';
 
 const ShowProductCard = ({ product }) => {
     const productsAc = use(product)
     const products = productsAc.products
 
-    const addToCart = (e, items) => {
-        e.preventDefault()
-        e.stopPropagation();
-
-        // 1. Retrieve existing products from localStorage, or start with an empty array if none exist
-        const cartData = JSON.parse(localStorage.getItem('cart')) || [];
-
-        // 2. Push the new product object into the array
-        cartData.push(items)
-
-        // 3. Convert the update array back into a json string
-        const updatedItem = JSON.stringify(cartData)
-
-        // 4. Repaid items save to the localStorage
-        localStorage.setItem('cart',updatedItem)
-    }
-
+    const {addToCart} = useContext(Context)
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
             {products.map((product) => (
-                <Link to={`product-details/${product.id}`}>
+                <Link key={product.id} to={`product-details/${product.id}`}>
                     <div
                         key={product.id}
                         className="card bg-base-700 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group border-1 border-blue-400"

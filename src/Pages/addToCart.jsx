@@ -2,13 +2,12 @@
 import { useEffect, useState } from 'react';
 
 
-
 export default function CartPage() {
     const [cartItems, setCartItems] = useState([]);
     const [promoCode, setPromoCode] = useState('');
 
     // Calculate totals
-    const subtotal = cartItems.reduce((sum, item) => {
+    const subtotal = cartItems?.reduce((sum, item) => {
         return sum + (item.price) * (item.quantity || 1);
     }, 0);
 
@@ -24,23 +23,22 @@ export default function CartPage() {
         );
     };
 
-    useEffect(  ()=> {
-        const callLocalStorage = async ()=> 
-        {
+    useEffect(() => {
+        const callLocalStorage = async () => {
             const initialCartItems = JSON.parse(localStorage.getItem('cart'));
             setCartItems(initialCartItems)
         }
         callLocalStorage()
-    },[])
+    }, [])
 
     const removeItem = (id) => {
         setCartItems(prev => prev.filter(item => item.id !== id));
 
         // update localStorage items after remove from cart 
-        const updateLaterRemove =  cartItems.filter(items=> items.id !== id )
-        localStorage.setItem('cart',JSON.stringify(updateLaterRemove))
+        const updateLaterRemove = cartItems.filter(items => items.id !== id)
+        localStorage.setItem('cart', JSON.stringify(updateLaterRemove))
         // console.log(updateLaterRemove);
-        
+
     };
 
     return (
@@ -57,7 +55,7 @@ export default function CartPage() {
                             <h2 className="text-2xl md:text-3xl font-semibold mb-8">Order Summary</h2>
 
                             <div className="space-y-8 divide-y divide-base-300">
-                                {cartItems.map(item => {
+                                {cartItems?.map(item => {
                                     const finalPrice = (item.price * (1 - item.discountPercentage / 100)).toFixed(2);
                                     const hasDiscount = item.discountPercentage > 0;
 
@@ -89,7 +87,7 @@ export default function CartPage() {
                                                     <span className="text-xl font-bold text-primary">${finalPrice}</span>
                                                     {hasDiscount && (
                                                         <span className="text-base line-through opacity-60">
-                                                            ${item.price.toFixed(2)}
+                                                            ${ item.price !==null && item.price.toFixed(2)}
                                                         </span>
                                                     )}
                                                 </div>
@@ -159,8 +157,8 @@ export default function CartPage() {
 
                             <div className="space-y-4">
                                 <div className="flex justify-between text-lg">
-                                    <span>Subtotal ({cartItems.length} items)</span>
-                                    <span>${subtotal.toFixed(2)}</span>
+                                    <span>Subtotal ({cartItems?.length} items)</span>
+                                    <span>${subtotal?.toFixed(2)}</span>
                                 </div>
                                 <div className="flex justify-between text-lg">
                                     <span>Delivery</span>
