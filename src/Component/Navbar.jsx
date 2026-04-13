@@ -1,9 +1,12 @@
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useContext, useRef, useState } from "react";
 import { Link } from "react-router";
 import SearchCard from "../Search/SearchCard";
+import { Context } from "../ContextAPI/Context";
 
 export default function Navbar() {
   const [inputValue, setInputValue] = useState(null)
+  const { user, loading } = useContext(Context)
+
 
   const handleSearch1 = useRef(null)
 
@@ -22,6 +25,7 @@ export default function Navbar() {
   }
 
   const Products = ProductInfo()
+
 
 
   return (
@@ -125,21 +129,32 @@ export default function Navbar() {
         </Link>
 
         {/* profile */}
-        <div className="dropdown dropdown-end">
-          <label tabIndex={0} className="btn btn-md lg:btn-lg btn-ghost btn-circle avatar">
-            <div className="w-10 rounded-full">
-              <img src="https://ui-avatars.com/api/?name=Raju&background=random" alt="avatar" />
-            </div>
-          </label>
-          <ul tabIndex={0} className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52">
-            <li><a>Profile</a></li>
-            <li><a>Orders</a></li>
-            <li><a>Wishlist</a></li>
-            <li><a>Settings</a></li>
-            <li><a>Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+        {
+          loading ?
+            <div>Loading...</div> :
+
+            user ?
+              <div className="dropdown dropdown-end">
+                < label tabIndex={0} className="btn btn-md lg:btn-lg btn-ghost btn-circle avatar">
+                  <div className="w-10 rounded-full">
+                    <img src="https://ui-avatars.com/api/?name=Raju&background=random" alt="avatar" />
+                  </div>
+                </label>
+                <ul tabIndex={0} className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52">
+                  <li> <Link to={'/profile'}>Profile</Link> </li>
+                  <li><a>Orders</a></li>
+                  <li><a>Wishlist</a></li>
+                  <li><a>Settings</a></li>
+                  <li><Link to={'/logout'} >Logout</Link></li>
+                </ul>
+              </div>
+              :
+              <div>
+                <Link to={'/login'} className="btn btn-success">Login</Link >
+              </div>
+        }
+
+      </div >
+    </div >
   );
 }
